@@ -1,4 +1,4 @@
-# MetroZeroQuickshell: MLBB-Inspired rice config for Niri + Quickshell
+# MetroZeroQuickshell: MLBB-Inspired rice config for Niri + Quickshell (Ubuntu 24.04 LTS ONLY)
 
 A customized Niri + Quickshell config file inspired by the Mobile Legends: Bang Bang Metro Zero Event Theme for Ubuntu 22.04 to 26.10 LTS 
 
