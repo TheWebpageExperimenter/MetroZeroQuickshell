@@ -1,0 +1,69 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+HOME_DIR="${HOME:?}"
+QS="$HOME_DIR/.local/bin/qs"
+QML="$HOME_DIR/.config/quickshell/niri-hex-wallpaper/shell.qml"
+LAUNCH="$HOME_DIR/.local/bin/niri-hex-hud-wallpaper"
+TARGET="hexHudWallpaperSwitcher"
+LOG="$HOME_DIR/.cache/hex-hud-wallpaper-toggle.log"
+
+mkdir -p "$HOME_DIR/.cache"
+exec >> "$LOG" 2>&1
+
+echo
+echo "===== HEX HUD TOGGLE $(date --iso-8601=seconds) ====="
+echo "PID=$$ PPID=$PPID"
+echo "WAYLAND_DISPLAY=${WAYLAND_DISPLAY-<unset>}"
+echo "XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR-<unset>}"
+echo "NIRI_SOCKET=${NIRI_SOCKET-<unset>}"
+echo "QT_QPA_PLATFORM=${QT_QPA_PLATFORM-<unset>}"
+
+export QT_QPA_PLATFORM=wayland
+if [[ -z "${WAYLAND_DISPLAY:-}" || -z "${XDG_RUNTIME_DIR:-}" ]]; then
+    echo "ERROR: Niri did not pass Wayland environment to the Ctrl+0 process."
+    exit 1
+fi
+
+if [[ "$WAYLAND_DISPLAY" = /* ]]; then
+    WAYLAND_SOCKET="$WAYLAND_DISPLAY"
+else
+    WAYLAND_SOCKET="$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY"
+fi
+if [[ ! -S "$WAYLAND_SOCKET" ]]; then
+    echo "ERROR: Wayland socket is missing: $WAYLAND_SOCKET"
+    exit 1
+fi
+echo "Wayland socket OK: $WAYLAND_SOCKET"
+
+# IMPORTANT: -p is a global Quickshell option and must come before `ipc`.
+ipc() {
+    "$QS" -p "$QML" ipc "$@"
+}
+
+echo "Checking IPC target..."
+reply="$(ipc call "$TARGET" ping 2>&1)" || {
+    echo "IPC ping failed: $reply"
+    echo "Starting wallpaper shell..."
+    nohup "$LAUNCH" >> "$HOME_DIR/.cache/hex-hud-wallpaper.log" 2>&1 </dev/null &
+    ready=0
+    for _ in $(seq 1 60); do
+        sleep 0.25
+        reply="$(ipc call "$TARGET" ping 2>&1 || true)"
+        if [[ "$reply" == *pong* ]]; then ready=1; break; fi
+    done
+    if [[ "$ready" -ne 1 ]]; then
+        echo "ERROR: wallpaper IPC did not become ready."
+        echo "Last IPC response: $reply"
+        echo "Wallpaper process list:"
+        "$QS" list --all 2>&1 || true
+        echo "Recent wallpaper log:"
+        "$QS" -p "$QML" log --tail 60 2>&1 || true
+        exit 1
+    fi
+}
+echo "IPC ping: $reply"
+
+echo "Calling toggle..."
+ipc call "$TARGET" toggle
+echo "Toggle request sent successfully."

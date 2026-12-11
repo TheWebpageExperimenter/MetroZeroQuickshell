@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# Starts the user's existing Quickshell bar config, never the Metro full-screen menu.
+set -u
+CFG="${XDG_CONFIG_HOME:-$HOME/.config}/quickshell"
+STATE="${XDG_STATE_HOME:-$HOME/.local/state}/metro-shell-pack-v5"
+LOG="$STATE/quickshell-startup.log"
+mkdir -p "$STATE" 2>/dev/null || true
+log() { printf '[%s] %s\n' "$(date '+%F %T' 2>/dev/null || echo startup)" "$*" >> "$LOG" 2>/dev/null || true; }
+
+if command -v qs >/dev/null 2>&1; then
+    QS_BIN="$(command -v qs)"
+elif command -v quickshell >/dev/null 2>&1; then
+    QS_BIN="$(command -v quickshell)"
+else
+    log 'Quickshell executable not found; skipping startup.'
+    exit 0
+fi
+
+# An explicit choice is available when several named Quickshell configs exist.
+if [[ -n "${METRO_QUICKSHELL_CONFIG:-}" ]]; then
+    if [[ -f "$CFG/$METRO_QUICKSHELL_CONFIG/shell.qml" ]]; then
+        exec "$QS_BIN" --no-duplicate --config "$METRO_QUICKSHELL_CONFIG" "$@"
+    fi
+    log "Requested config '$METRO_QUICKSHELL_CONFIG' has no shell.qml; skipping startup."
+    exit 0
+fi
+
+# Quickshell's root shell.qml is the documented default config and takes precedence.
+if [[ -f "$CFG/shell.qml" ]]; then
+    exec "$QS_BIN" --no-duplicate "$@"
+fi
+
+# Common names used by desktop-bar configs; never autostart metro-start itself.
+for name in bar main niri-bar niri_bar DankMaterialShell dms; do
+    if [[ -f "$CFG/$name/shell.qml" ]]; then
+        exec "$QS_BIN" --no-duplicate --config "$name" "$@"
+    fi
+done
+
+# If only one other named config exists, it is unambiguous and safe to start.
+mapfile -t candidates < <(find "$CFG" -mindepth 2 -maxdepth 2 -type f -name shell.qml \
+    ! -path "$CFG/metro-start/shell.qml" -printf '%h\n' 2>/dev/null | sort -u)
+if (( ${#candidates[@]} == 1 )); then
+    name="${candidates[0]##*/}"
+    exec "$QS_BIN" --no-duplicate --config "$name" "$@"
+fi
+if (( ${#candidates[@]} > 1 )); then
+    log "Multiple Quickshell configs found (${candidates[*]}). Set METRO_QUICKSHELL_CONFIG to select the bar config."
+else
+    log 'No existing Quickshell bar config found. Metro Start remains available from its launcher button; no menu was opened at login.'
+fi
+exit 0

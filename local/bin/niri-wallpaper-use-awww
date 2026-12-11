@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+command -v awww >/dev/null || { echo 'awww is not installed.' >&2; exit 1; }
+command -v awww-daemon >/dev/null || { echo 'awww-daemon is not installed.' >&2; exit 1; }
+mkdir -p "$HOME/.cache/hyprquickpaper"
+printf 'awww\n' > "$HOME/.cache/hyprquickpaper/backend-mode"
+if [[ -s "$HOME/.cache/hyprquickpaper/current_wallpaper" ]]; then
+  exec "$HOME/.local/bin/niri-wallpaper-apply" "$(cat "$HOME/.cache/hyprquickpaper/current_wallpaper")"
+else
+  exec "$HOME/.local/bin/niri-wallpaper-backend-start"
+fi

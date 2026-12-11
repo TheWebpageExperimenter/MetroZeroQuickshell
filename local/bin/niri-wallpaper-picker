@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -e
+export PATH="/usr/local/bin:$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
+APP="$HOME/.config/quickshell/hyprquickpaper"
+exec bash "$APP/toggle.sh" "$APP/shell.qml"

@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+mkdir -p "$HOME/.cache/hyprquickpaper"
+printf 'swaybg\n' > "$HOME/.cache/hyprquickpaper/backend-mode"
+if [[ -s "$HOME/.cache/hyprquickpaper/current_wallpaper" ]]; then
+  exec "$HOME/.local/bin/niri-wallpaper-apply" "$(cat "$HOME/.cache/hyprquickpaper/current_wallpaper")"
+else
+  exec "$HOME/.local/bin/niri-wallpaper-backend-start"
+fi

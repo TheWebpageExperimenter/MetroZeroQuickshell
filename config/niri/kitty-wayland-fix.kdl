@@ -1,0 +1,9 @@
+// Managed by niri-kitty-wayland-fix.
+// Let Niri draw consistent outside borders instead of mixing CSD and SSD.
+prefer-no-csd
+
+// Keep tiled windows square and prevent client-side rounded corners from leaking.
+window-rule {
+    geometry-corner-radius 0
+    clip-to-geometry true
+}

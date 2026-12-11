@@ -1,0 +1,68 @@
+// Hex HUD Cyberpunk TV-glitch animations for Niri.
+// Niri custom-shader support is available since 0.1.6; config includes since 25.11.
+// This changes application-window open/close transitions. Quickshell's layer-shell
+// menus use the matching QtQuick Canvas glitch sequence in shell.qml.
+animations {
+    window-open {
+        duration-ms 430
+        curve "linear"
+        custom-shader r"
+            vec4 open_color(vec3 coords_geo, vec3 size_geo) {
+                float p = niri_clamped_progress;
+                float band = floor(coords_geo.y * size_geo.y / 8.0);
+                float rnd = fract(sin(band * 12.9898 + niri_random_seed * 78.233) * 43758.5453);
+
+                vec3 warped = coords_geo;
+                float slice = step(0.76, rnd) * (1.0 - p);
+                warped.x = clamp(warped.x + (rnd - 0.5) * 0.075 * slice, 0.0, 1.0);
+
+                vec3 texCoord = niri_geo_to_tex * warped;
+                vec2 uv = clamp(texCoord.st, vec2(0.001), vec2(0.999));
+                float split = (1.0 - p) * 0.006 * step(0.82, rnd);
+                vec4 color = texture2D(niri_tex, uv);
+                color.r = texture2D(niri_tex, clamp(uv + vec2(split, 0.0), vec2(0.001), vec2(0.999))).r;
+                color.b = texture2D(niri_tex, clamp(uv - vec2(split, 0.0), vec2(0.001), vec2(0.999))).b;
+
+                float revealEdge = coords_geo.y * 0.74 + 0.18;
+                float reveal = smoothstep(revealEdge - 0.035, revealEdge + 0.035, p);
+                float scan = 0.90 + 0.10 * sin(coords_geo.y * size_geo.y * 1.65);
+                float flicker = 0.90 + 0.10 * sin(p * 53.0 + band * 2.4);
+                color.rgb *= scan * flicker;
+                color.rgb += vec3(0.025, 0.12, 0.16) * (1.0 - p) * step(0.91, rnd);
+                color.a *= reveal;
+                return color;
+            }
+        "
+    }
+
+    window-close {
+        duration-ms 310
+        curve "linear"
+        custom-shader r"
+            vec4 close_color(vec3 coords_geo, vec3 size_geo) {
+                float p = niri_clamped_progress;
+                float band = floor(coords_geo.y * size_geo.y / 7.0);
+                float rnd = fract(sin(band * 23.713 + niri_random_seed * 41.17) * 15731.743);
+
+                vec3 warped = coords_geo;
+                float tear = step(0.68, rnd) * p;
+                warped.x = clamp(warped.x + (rnd - 0.5) * 0.11 * tear, 0.0, 1.0);
+                vec3 texCoord = niri_geo_to_tex * warped;
+                vec2 uv = clamp(texCoord.st, vec2(0.001), vec2(0.999));
+                float split = p * 0.009 * step(0.72, rnd);
+
+                vec4 color = texture2D(niri_tex, uv);
+                color.r = texture2D(niri_tex, clamp(uv + vec2(split, 0.0), vec2(0.001), vec2(0.999))).r;
+                color.b = texture2D(niri_tex, clamp(uv - vec2(split, 0.0), vec2(0.001), vec2(0.999))).b;
+
+                float scan = 0.84 + 0.16 * sin(coords_geo.y * size_geo.y * 1.9 + p * 28.0);
+                float flicker = 0.78 + 0.22 * sin(p * 67.0 + band * 3.3);
+                float tearFlash = step(0.83, rnd) * p * 0.42;
+                color.rgb = color.rgb * scan * flicker;
+                color.rgb = mix(color.rgb, vec3(0.28, 0.88, 1.0), tearFlash);
+                color.a *= (1.0 - p);
+                return color;
+            }
+        "
+    }
+}

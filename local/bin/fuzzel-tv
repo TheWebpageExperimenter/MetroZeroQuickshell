@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+
+QS_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/quickshell/fuzzel-tv"
+
+# Start the TV effect, then launch Fuzzel.
+if qs -p "$QS_DIR" ipc call fuzzelTvFx open >/dev/null 2>&1; then
+    sleep 0.05
+
+    fuzzel "$@"
+    STATUS=$?
+
+    # Play the TV shutdown animation after Fuzzel exits.
+    qs -p "$QS_DIR" ipc call fuzzelTvFx close >/dev/null 2>&1
+
+    exit "$STATUS"
+else
+    # Fallback if Quickshell animation is unavailable.
+    exec fuzzel "$@"
+fi

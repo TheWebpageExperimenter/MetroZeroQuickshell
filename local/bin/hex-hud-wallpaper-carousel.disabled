@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+exec "/home/ubuntux/.local/bin/qs" -p "/home/ubuntux/.config/quickshell/wallpaper-carousel/shell.qml"

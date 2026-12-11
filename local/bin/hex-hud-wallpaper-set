@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+[[ $# -eq 1 && -f "$1" ]] || {
+    echo "Usage: hex-hud-wallpaper-set /path/to/image"
+    exit 1
+}
+
+STATE="$HOME/.local/state/hex-hud-wallpaper"
+mkdir -p "$STATE"
+
+TEMP="$(mktemp "$STATE/current.XXXXXX")"
+printf '%s' "$1" > "$TEMP"
+mv -f "$TEMP" "$STATE/current"
+
+echo "Wallpaper selected: $1"

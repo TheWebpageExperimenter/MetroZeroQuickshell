@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+export PATH="/usr/local/bin:$HOME/.local/bin:$HOME/.cargo/bin:/usr/bin:/bin"
+export QT_QPA_PLATFORM=wayland
+QS="$(command -v qs)"
+QML="/home/ubuntux/.config/quickshell/niri-hex-wallpaper/shell.qml"
+
+if ! "$QS" ipc --path "$QML" call hexHudWallpaperSwitcher ping >/dev/null 2>&1; then
+    "$QS" -n -d -p "$QML"
+    for _ in {1..40}; do
+        sleep 0.15
+        if "$QS" ipc --path "$QML" call hexHudWallpaperSwitcher ping >/dev/null 2>&1; then
+            break
+        fi
+    done
+fi
+exec "$QS" ipc --path "$QML" call hexHudWallpaperSwitcher toggle

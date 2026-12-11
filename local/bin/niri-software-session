@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+export LIBGL_ALWAYS_SOFTWARE=1
+if command -v niri-session >/dev/null 2>&1; then
+  exec niri-session "$@"
+fi
+NIRI_BIN="$(command -v niri || true)"
+if [[ -z "$NIRI_BIN" ]]; then
+  for candidate in "$HOME/.local/bin/niri" /usr/local/bin/niri /usr/bin/niri; do
+    if [[ -x "$candidate" ]]; then NIRI_BIN="$candidate"; break; fi
+  done
+fi
+if [[ -z "$NIRI_BIN" ]]; then
+  echo "niri executable not found in PATH or standard locations." >&2
+  exit 127
+fi
+exec "$NIRI_BIN" --session "$@"

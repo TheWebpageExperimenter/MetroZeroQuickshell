@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+export PATH="/usr/local/bin:$HOME/.local/bin:$HOME/.cargo/bin:/usr/bin:/bin"
+
+IMAGE="${1:-}"
+STATE_DIR="$HOME/.cache/hyprquickpaper"
+STATE="$STATE_DIR/current_wallpaper"
+MODE_FILE="$STATE_DIR/backend-mode"
+LOG_DIR="$HOME/.cache/niri-wallpaper"
+mkdir -p "$STATE_DIR" "$LOG_DIR"
+
+# Accept either a regular path or a file:// URL.
+if [[ "$IMAGE" == file://* ]]; then
+    IMAGE="$(python3 - "$IMAGE" <<'PY'
+from urllib.parse import urlparse, unquote
+import sys
+print(unquote(urlparse(sys.argv[1]).path))
+PY
+)"
+fi
+[[ -f "$IMAGE" ]] || { echo "Wallpaper file not found: $IMAGE" >&2; exit 2; }
+
+printf '%s\n' "$IMAGE" > "$STATE"
+MODE="$(cat "$MODE_FILE" 2>/dev/null || printf 'swaybg')"
+
+start_swaybg() {
+    command -v swaybg >/dev/null 2>&1 || return 1
+    pkill -x awww-daemon 2>/dev/null || true
+    pkill -x swaybg 2>/dev/null || true
+    nohup swaybg -i "$IMAGE" -m fill > "$LOG_DIR/swaybg.log" 2>&1 </dev/null &
+    for _ in {1..30}; do
+        pgrep -x swaybg >/dev/null 2>&1 && return 0
+        sleep 0.1
+    done
+    return 1
+}
+
+start_awww() {
+    command -v awww >/dev/null 2>&1 || return 1
+    command -v awww-daemon >/dev/null 2>&1 || return 1
+    if ! pgrep -x awww-daemon >/dev/null 2>&1; then
+        nohup awww-daemon > "$LOG_DIR/awww-daemon.log" 2>&1 </dev/null &
+        for _ in {1..40}; do
+            pgrep -x awww-daemon >/dev/null 2>&1 && break
+            sleep 0.15
+        done
+    fi
+    pgrep -x awww-daemon >/dev/null 2>&1 || return 1
+    if awww img "$IMAGE" --transition-type grow --transition-duration 1; then
+        pkill -x swaybg 2>/dev/null || true
+        return 0
+    fi
+    return 1
+}
+
+case "$MODE" in
+    awww)
+        start_awww || {
+            echo "awww failed; falling back to swaybg." >&2
+            start_swaybg || { echo "Neither awww nor swaybg could apply the wallpaper." >&2; exit 1; }
+        }
+        ;;
+    swaybg|*)
+        start_swaybg || { echo "swaybg could not apply the wallpaper." >&2; exit 1; }
+        ;;
+esac

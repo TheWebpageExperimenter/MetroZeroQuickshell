@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+export PATH="/usr/local/bin:$HOME/.local/bin:$HOME/.cargo/bin:/usr/bin:/bin"
+WALL="$HOME/.config/quickshell/hex-hud/background"
+STATE="$HOME/.cache/hyprquickpaper/current_wallpaper"
+mkdir -p "$(dirname "$STATE")"
+IMAGE=""
+if [[ -s "$STATE" ]]; then IMAGE="$(cat "$STATE")"; fi
+if [[ ! -f "$IMAGE" ]]; then
+    IMAGE="$(find "$WALL" -maxdepth 1 -type f \
+        \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.bmp' \) \
+        -print | sort | head -n 1)"
+fi
+[[ -n "$IMAGE" && -f "$IMAGE" ]] || exit 0
+exec "$HOME/.local/bin/niri-wallpaper-apply" "$IMAGE"

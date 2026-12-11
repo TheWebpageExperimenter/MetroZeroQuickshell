@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+HOME_DIR="${HOME:?}"
+export QT_QPA_PLATFORM=wayland
+
+if [[ -z "${WAYLAND_DISPLAY:-}" || -z "${XDG_RUNTIME_DIR:-}" ]]; then
+    echo "HEX HUD: no Wayland variables were inherited from Niri." >&2
+    exit 1
+fi
+
+if [[ "$WAYLAND_DISPLAY" = /* ]]; then
+    WAYLAND_SOCKET="$WAYLAND_DISPLAY"
+else
+    WAYLAND_SOCKET="$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY"
+fi
+[[ -S "$WAYLAND_SOCKET" ]] || {
+    echo "HEX HUD: Wayland socket missing: $WAYLAND_SOCKET" >&2
+    exit 1
+}
+
+exec "$HOME_DIR/.local/bin/qs" -p "$HOME_DIR/.config/quickshell/niri-hex-wallpaper/shell.qml"

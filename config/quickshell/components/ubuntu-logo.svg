@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+  <defs>
+    <linearGradient id="orb" x1="28" y1="12" x2="166" y2="184" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffbe83"/><stop offset=".34" stop-color="#f5793b"/><stop offset=".72" stop-color="#e95420"/><stop offset="1" stop-color="#b93617"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="24" y1="22" x2="164" y2="169" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff4e9" stop-opacity=".95"/><stop offset=".5" stop-color="#ffd1b4" stop-opacity=".4"/><stop offset="1" stop-color="#8b2c17" stop-opacity=".7"/>
+    </linearGradient>
+    <radialGradient id="gloss" cx="0" cy="0" r="1" gradientTransform="matrix(108 0 0 66 60 31)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff" stop-opacity=".52"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-35%" y="-30%" width="170%" height="180%"><feGaussianBlur stdDeviation="7"/></filter>
+  </defs>
+  <circle cx="96" cy="104" r="76" fill="#00172e" opacity=".5" filter="url(#shadow)"/>
+  <circle cx="96" cy="92" r="76" fill="url(#orb)" stroke="url(#rim)" stroke-width="3"/>
+  <ellipse cx="78" cy="43" rx="59" ry="28" fill="url(#gloss)"/>
+  <circle cx="96" cy="92" r="37" fill="none" stroke="#fff8f3" stroke-width="10"/>
+  <g stroke="#fff8f3" stroke-width="10" stroke-linecap="round">
+    <path d="M96 55V31"/><path d="m64 110-21 12"/><path d="m128 110 21 12"/>
+  </g>
+  <g fill="#fff8f3" stroke="#c74720" stroke-width="3">
+    <circle cx="96" cy="24" r="13"/><circle cx="36" cy="126" r="13"/><circle cx="156" cy="126" r="13"/>
+  </g>
+  <circle cx="96" cy="92" r="76" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1.5"/>
+</svg>

@@ -1,0 +1,21 @@
+// Angular Aero window treatment. No rounded corners; matching cyan edge.
+window-rule {
+    geometry-corner-radius 0
+    clip-to-geometry true
+
+    border {
+        on
+        width 2
+        active-color "#64efff"
+        inactive-color "#34778f"
+        urgent-color "#ff9a69"
+    }
+
+    shadow {
+        on
+        softness 22
+        spread 1
+        offset x=0 y=5
+        color "#07172288"
+    }
+}
