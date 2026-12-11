@@ -66,7 +66,7 @@ sudo apt update
 sudo apt install quickshell
 ```
 
-If none of them are not found, Build it from the actual source using cmake, rust, and cargo
+If none of them are found, build it from the actual source using CMake, Rust, and cargo
 
 Optional Qt support packages may be needed depending on which QML modules the configuration uses:
 
@@ -100,6 +100,18 @@ Neofetch can be installed from Ubuntu repositories if available:
 ```bash
 sudo apt install neofetch
 ```
+If Ubuntu 26.04
+
+'''bash
+sudo apt install fastfetch
+'''
+
+Move the neofetch config file into fastfetch 
+
+'''
+fastfetch -c neofetch
+fastfetch --gen-config
+'''
 
 ### Fonts, icons, themes, and wallpapers
 
