@@ -1,4 +1,4 @@
-# MetroZeroQuickshell: MLBB-Inspired rice for Niri+ Quickshell
+# MetroZeroQuickshell: MLBB-Inspired rice config for Niri + Quickshell
 
 A Customized MLBB-Inspired Niri + Quickshell Config Files for Ubuntu 
 
