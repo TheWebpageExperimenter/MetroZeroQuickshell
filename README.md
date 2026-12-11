@@ -66,6 +66,8 @@ sudo apt update
 sudo apt install quickshell
 ```
 
+If none of them are not found, Build it from the actual source using cmake, rust, and cargo
+
 Optional Qt support packages may be needed depending on which QML modules the configuration uses:
 
 ```bash
@@ -148,7 +150,7 @@ kitty --version
 fuzzel --version
 hyprpaper --version
 quickshell --version
-fastfetch --version
+neofetch --version
 ```
 
 A command that is not installed will report that it cannot be found; install that component before launching the related configuration.
