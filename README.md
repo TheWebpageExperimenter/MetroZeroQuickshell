@@ -19,7 +19,7 @@ A Customized MLBB-Inspired Niri + Quickshell Config Files for Ubuntu
 
 ## Requirements
 
-The instructions below target **Ubuntu 24.04 LTS / Kubuntu 24.04 LTS**. Package availability can vary by Ubuntu release and enabled repositories.
+The instructions below target **Ubuntu LTS**. Package availability can vary by Ubuntu release and enabled repositories.
 
 ### Core desktop components
 
@@ -32,7 +32,7 @@ The instructions below target **Ubuntu 24.04 LTS / Kubuntu 24.04 LTS**. Package 
 | Hyprpaper | Wallpaper daemon |
 | Neofetch / Fastfetch | System information display |
 
-Install Niri and Hyprpaper using packages or installation instructions compatible with your Ubuntu release. Do not assume that every component is available in the default Ubuntu 24.04 repositories.
+Install Niri and Hyprpaper using packages or installation instructions compatible with your Ubuntu release. Do not assume that every component is available in the default Ubuntu 24.04 or 26.04 repositories.
 
 ### Install common Ubuntu dependencies
 
