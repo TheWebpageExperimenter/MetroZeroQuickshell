@@ -1,6 +1,6 @@
-# MetroZeroQuickshell
+# MetroZeroQuickshell: MLBB-Inspired rice for Niri+ Quickshell
 
-A customized Niri Wayland desktop configuration for Ubuntu 24.04, featuring Kitty, Fuzzel, Hyprpaper, Quickshell, custom fonts, Sour(s) icons, themes, wallpapers, and wallpaper-carousel assets.
+A Customized MLBB-Inspired Niri + Quickshell Config Files for Ubuntu 
 
 > **Scope:** This repository is for a Niri-based desktop. It does not include KDE Plasma or GNOME desktop configuration files.
 
@@ -159,6 +159,7 @@ A command that is not installed will report that it cannot be found; install tha
 - Configurations may depend on external programs, QML modules, fonts, icon themes, and paths.
 - Included fonts and third-party assets remain subject to their own licenses. Keep each asset's license file with the asset.
 - No KDE Plasma or GNOME configuration is intended to be installed by this project.
+- I always like Moonton and other projects and characters onto Mobile Legends Bang Bang Metro Zero Event
 
 ## Upstream documentation
 
