@@ -97,21 +97,21 @@ Install these from your distribution's package source when available, or follow 
 
 Neofetch can be installed from Ubuntu repositories if available:
 
-```bash
+```
 sudo apt install neofetch
 ```
 If Ubuntu 26.04
 
-'''bash
+```
 sudo apt install fastfetch
-'''
+```
 
 Move the neofetch config file into fastfetch 
 
-'''
+```
 fastfetch -c neofetch
 fastfetch --gen-config
-'''
+```
 
 ### Fonts, icons, themes, and wallpapers
 
