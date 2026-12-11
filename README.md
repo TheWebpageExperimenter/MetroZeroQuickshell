@@ -1,6 +1,6 @@
 # MetroZeroQuickshell: MLBB-Inspired rice config for Niri + Quickshell
 
-A Customized MLBB-Inspired Niri + Quickshell Config Files for Ubuntu 
+A customized Niri + Quickshell config file inspired by the Mobile Legends: Bang Bang Metro Zero Event Theme for Ubuntu 22.04 to 26.10 LTS 
 
 > **Scope:** This repository is for a Niri-based desktop. It does not include KDE Plasma or GNOME desktop configuration files.
 
